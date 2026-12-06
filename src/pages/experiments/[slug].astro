@@ -10,7 +10,7 @@ import LightAge from '@/components/sky/LightAge.astro';
 import { defaultLocale, localizedPath } from '@/i18n';
 import { displayDate } from '@/lib/date';
 import { getExperiment, getExperiments } from '@/lib/experiment-entries';
-import { experimentLogLine, experimentNumbers, experimentStatus } from '@/lib/experiments';
+import { experimentLogLine, experimentNumbers } from '@/lib/experiments';
 import { skyHash } from '@/lib/sky-catalog';
 import { experimentRoute } from '../_shared/routes';
 import '@/styles/components/blog-reader.css';
@@ -29,7 +29,6 @@ const { Content } = await render(entry);
 const en = locale === 'en';
 const minutes = Math.max(1, Math.ceil(readingTime(entry.body ?? '').minutes));
 const number = experimentNumbers((await getExperiments(locale)).map((item) => item.data)).get(entry.data.translationKey);
-const { stage, label } = experimentStatus(entry.data.status, locale);
 const log = experimentLogLine(entry.data, locale);
 // Each experiment is a young star in the Orion Nebula on the homepage; this flies there and lights it up.
 const starHref = `${localizedPath('/', locale)}${skyHash('experiments', `experiment-${entry.data.routeSlug}`)}`;
@@ -47,7 +46,6 @@ const starHref = `${localizedPath('/', locale)}${skyHash('experiments', `experim
 >
   <Fragment slot="meta">
     <a href={localizedPath('/experiments', locale)}>{number}</a>
-    <span>{stage} · {label}</span>
     <time datetime={entry.data.publishedAt.toISOString()}>{displayDate.date(entry.data.publishedAt)}</time>
     <span>{en ? `${minutes} min read` : `约 ${minutes} 分钟阅读`}</span>
     <LightAge date={entry.data.publishedAt} locale={locale} />

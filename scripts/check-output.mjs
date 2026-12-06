@@ -81,13 +81,16 @@ for (const article of blogArticles) {
   const localePrefix = article.language === 'en' ? 'en/' : '';
   required.push(`${localePrefix}blogs/${article.routeSlug}/index.html`);
 }
-// Every published experiment has a page in both locales (English falls back to the Chinese write-up).
+// Every published experiment has a page in both locales (English falls back to the Chinese write-up)
+// and one feed item per locale.
+const experimentKeys = new Set();
 for (const entry of readdirSync(join(root, 'src/content/experiments'), { withFileTypes: true })) {
   if (!entry.isFile() || !/\.(md|mdx)$/.test(entry.name)) continue;
   const source = readFileSync(join(root, 'src/content/experiments', entry.name), 'utf8');
   const routeSlug = /^routeSlug:\s*["']?([a-z0-9-]+)/m.exec(source)?.[1];
   if (!routeSlug || /^draft:\s*true\b/m.test(source)) continue;
   required.push(`experiments/${routeSlug}/index.html`, `en/experiments/${routeSlug}/index.html`);
+  experimentKeys.add(/^translationKey:\s*["']?([^"'\s]+)/m.exec(source)?.[1] ?? routeSlug);
 }
 let equationTotal = 0;
 for (const slug of paperSlugs) {
@@ -210,6 +213,7 @@ for (const localePrefix of ['', 'en/']) {
   const expectedGuids = [
     ...paperSlugs.map((slug) => `paper:${slug}`),
     ...localeBlogs.map((entry) => `blog:${entry.translationKey}`),
+    ...[...experimentKeys].map((key) => `experiment:${key}`),
   ];
   for (const guid of expectedGuids) {
     if (!rss.includes(`<guid isPermaLink="false">${guid}</guid>`)) failures.push(`${localePrefix}rss.xml: missing ${guid}`);
