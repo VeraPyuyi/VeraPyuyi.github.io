@@ -1,11 +1,11 @@
 ---
-title: 归纳偏置应置于架构还是数据：BabyLM 低资源设定下 Gated DeltaNet 与形式语言前置预训练的受控比较
+title: 归纳偏置应置于架构还是数据
 summary: 在 BabyLM 一千万词设定下比较 Transformer、Gated DeltaNet、混合架构与 LSTM 等骨干网络，并检验形式语言前置预训练的作用：将归纳偏置置于架构，提高了语法泛化与合成规则推理的样本效率；以前置预训练的形式通过数据引入，则没有带来增益。
 publishedAt: "2026-12-06 19:40:00"
 language: zh
 translationKey: babylm-inductive-bias
 routeSlug: babylm-inductive-bias
-status: ongoing
+status: completed
 runs: 215
 gpuHours: 20.8
 compute: 1.0×10¹⁹ FLOPs
