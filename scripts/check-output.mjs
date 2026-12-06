@@ -44,6 +44,7 @@ const required = [
   'posts/index.html',
   'papers/index.html',
   'blogs/index.html',
+  'experiments/index.html',
   'projects/index.html',
   'gallery/index.html',
   'moments/index.html',
@@ -52,6 +53,7 @@ const required = [
   'en/posts/index.html',
   'en/papers/index.html',
   'en/blogs/index.html',
+  'en/experiments/index.html',
   'en/projects/index.html',
   'rss.xml',
   'en/rss.xml',
@@ -78,6 +80,14 @@ const blogArticles = readdirSync(join(root, 'src/content/blogs'), { withFileType
 for (const article of blogArticles) {
   const localePrefix = article.language === 'en' ? 'en/' : '';
   required.push(`${localePrefix}blogs/${article.routeSlug}/index.html`);
+}
+// Every published experiment has a page in both locales (English falls back to the Chinese write-up).
+for (const entry of readdirSync(join(root, 'src/content/experiments'), { withFileTypes: true })) {
+  if (!entry.isFile() || !/\.(md|mdx)$/.test(entry.name)) continue;
+  const source = readFileSync(join(root, 'src/content/experiments', entry.name), 'utf8');
+  const routeSlug = /^routeSlug:\s*["']?([a-z0-9-]+)/m.exec(source)?.[1];
+  if (!routeSlug || /^draft:\s*true\b/m.test(source)) continue;
+  required.push(`experiments/${routeSlug}/index.html`, `en/experiments/${routeSlug}/index.html`);
 }
 let equationTotal = 0;
 for (const slug of paperSlugs) {

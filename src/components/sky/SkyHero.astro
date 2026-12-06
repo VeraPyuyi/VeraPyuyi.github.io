@@ -29,7 +29,7 @@ interface Props {
 const { locale, title, object, plate, description, image, imageAlt, compact = false, paperFontProfile } = Astro.props;
 const art = object ? `/img/sky/${object}-hero.webp` : undefined;
 // Intrinsic sizes of the hero renders, so the browser reserves the right shape before they load.
-const ART_HEIGHT: Record<SkyObject, number> = { blogs: 960, papers: 960, photos: 1043, moments: 981, hole: 667 };
+const ART_HEIGHT: Record<SkyObject, number> = { blogs: 960, papers: 960, experiments: 960, photos: 1043, moments: 981, hole: 667 };
 
 // A fixed, seeded starfield: the same sky on every visit, a third of it twinkling.
 const random = createRandom(title.length * 97 + (object?.length ?? 3) * 13);

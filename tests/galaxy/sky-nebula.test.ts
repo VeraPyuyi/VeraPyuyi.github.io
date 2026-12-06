@@ -3,7 +3,7 @@ import test from 'node:test';
 import type { SkyEnvironment } from '../../src/lib/sky-catalog';
 import { NEBULA_FIELD, NEBULA_STRIDE, nebulaParticles, starLayers } from '../../src/lib/sky-nebula';
 
-const ENVIRONMENTS: SkyEnvironment[] = ['rose', 'gold', 'ring', 'cloud', 'disk', 'milkyway', 'remnant', 'group'];
+const ENVIRONMENTS: SkyEnvironment[] = ['rose', 'gold', 'nursery', 'ring', 'cloud', 'disk', 'milkyway', 'remnant', 'group'];
 
 test('every page sky is deterministic, finite and within a reasonable particle budget', () => {
   for (const env of ENVIRONMENTS) {

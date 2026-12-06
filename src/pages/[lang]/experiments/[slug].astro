@@ -1,0 +1,15 @@
+---
+import { experimentRoute } from '../../_shared/routes';
+import ExperimentPage from '../../experiments/[slug].astro';
+
+export const getStaticPaths = experimentRoute.mirror;
+
+interface Props {
+  experimentSlug: string;
+  locale: string;
+}
+
+const { experimentSlug, locale } = Astro.props;
+---
+
+<ExperimentPage experimentSlug={experimentSlug} locale={locale} />

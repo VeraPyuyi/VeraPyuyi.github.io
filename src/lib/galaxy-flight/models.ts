@@ -1,5 +1,5 @@
 /**
- * Particle models of the four homepage galaxies, in units of the galaxy radius.
+ * Particle models of the homepage galaxies (and the Orion Nebula, in ./nebula), in units of the galaxy radius.
  *
  * Each model borrows the structure of the real galaxy it is named after, and its arms,
  * bar, ring or clumps follow `galaxyPoint` from `@/lib/galaxy`, the same curves that
@@ -18,6 +18,7 @@ import {
   type Rgb,
   STAR,
 } from './particles';
+import { orion } from './nebula';
 
 export interface GalaxyModel {
   /** Stars and glowing gas, drawn additively. */
@@ -37,7 +38,7 @@ interface Brush {
 /** Colour, brightness and sprite size for one particle. */
 type Look = readonly [Rgb, number, number];
 
-const SEEDS: Record<GalaxyKind, number> = { blogs: 5194, papers: 1300, photos: 1950, moments: 292 };
+const SEEDS: Record<GalaxyKind, number> = { blogs: 5194, papers: 1300, experiments: 42, photos: 1950, moments: 292 };
 
 /** A point at `distance` in a random direction, stretched by `spread` on each axis. */
 function blob(brush: Brush, count: number, at: Vec3, spread: Vec3, look: (random: Random) => Look, centred = false) {
@@ -397,6 +398,7 @@ function irregular(brush: Brush, n: number) {
 const MODELS: Record<GalaxyKind, (brush: Brush, n: number) => void> = {
   blogs: whirlpool,
   papers: barred,
+  experiments: orion,
   photos: ring,
   moments: irregular,
 };

@@ -16,6 +16,7 @@ export const uiStrings = {
   'nav.bangumi': '追番',
   'nav.allPosts': '全部文章',
   'nav.papers': '论文',
+  'nav.experiments': '一些实验',
   'nav.blogs': '博客',
   'nav.life': '生活',
   'nav.gallery': '照片墙',

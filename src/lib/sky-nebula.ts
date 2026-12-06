@@ -63,6 +63,17 @@ const ENVIRONMENTS: Record<SkyEnvironment, Environment> = {
     features: [{ kind: 'cloud', at: [1480, 1250, 360, 300], color: '#9ad8ff', count: 3000 }],
     sparkles: 7,
   },
+  // M42: a stellar nursery, blue-green gas round its young stars inside a wider rose-red cloud.
+  nursery: {
+    gas: [PINK, BLUE, WHITE, '#ff8f7f'],
+    rim: '#ffd9cf',
+    features: [
+      { kind: 'cloud', at: [1460, 1300, 430, 340], color: '#fb7185', count: 3600 },
+      { kind: 'cloud', at: [1440, 1260, 200, 170], color: '#99f6e4', count: 2000 },
+      { kind: 'filament', at: [160, 2000, 420, 140], color: '#fda4af', turn: 24, count: 3000 },
+    ],
+    sparkles: 12,
+  },
   // Hoag's Object: planetary nebulae, rings of gas round dying stars.
   ring: {
     gas: [BLUE, WHITE, PINK, '#3fd9c4'],

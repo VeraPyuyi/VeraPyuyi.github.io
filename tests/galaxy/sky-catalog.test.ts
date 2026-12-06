@@ -5,7 +5,7 @@ import { AU_PER_LIGHT_DAY, lightDays, parseSkyHash, plateLine, SKY_CATALOG, skyH
 
 test('every catalogued object points at a real stop on the homepage route, in order', () => {
   const stops = Object.values(SKY_CATALOG).map((entry) => entry.stop);
-  assert.deepEqual(stops, [0, 1, 2, 3, 4]);
+  assert.deepEqual(stops, [0, 1, 2, 3, 4, 5]);
   assert.equal(stops.length, ROUTE.length);
 });
 

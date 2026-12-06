@@ -347,6 +347,10 @@ navigation:
         nameKey: nav.blogs
         path: /blogs
         icon: ri:global-line
+      - name: 一些实验
+        nameKey: nav.experiments
+        path: /experiments
+        icon: ri:flask-fill
   - name: 生活
     nameKey: nav.life
     icon: ri:sparkling-fill

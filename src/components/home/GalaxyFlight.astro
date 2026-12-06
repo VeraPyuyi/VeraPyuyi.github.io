@@ -1,6 +1,6 @@
 ---
 /**
- * The homepage: four full-screen galaxies the visitor flies between with the scroll wheel.
+ * The homepage: full-screen galaxies (and the Orion Nebula) the visitor flies between with the scroll wheel.
  * The particles are drawn with WebGL (see ./galaxy-flight); every post is a clickable star
  * riding its galaxy's arms, ring or clumps.
  */
@@ -10,6 +10,7 @@ import { Icon } from 'astro-icon/components';
 import { localizedPath } from '@/i18n';
 import { getBlogArticles } from '@/lib/blogs';
 import { displayDate } from '@/lib/date';
+import { getExperiments } from '@/lib/experiment-entries';
 import { type GalaxyItem, type GalaxyKind, placeGalaxyItems } from '@/lib/galaxy';
 import { TELEGRAMS_SHOWN, toTelegrams } from '@/lib/news';
 import { getPapers } from '@/lib/papers';
@@ -29,6 +30,7 @@ const en = locale === 'en';
 
 const blogs = await getBlogArticles(locale);
 const papers = getPapers();
+const experiments = await getExperiments(locale);
 const albums = (await getCollection('albums')).filter((entry) => entry.data.language === 'zh' || entry.data.language === locale);
 /** News: the newest few telegrams, each with a nova in the opening sky (see `@/lib/news`). */
 const telegrams = toTelegrams(
@@ -70,6 +72,12 @@ const itemsByKind: Record<GalaxyKind, GalaxyItem[]> = {
     title: en && paper.titleEn ? paper.titleEn : paper.title,
     date: paper.date,
   })),
+  experiments: experiments.map((entry) => ({
+    id: `experiment-${entry.data.routeSlug}`,
+    href: localizedPath(`/experiments/${entry.data.routeSlug}`, locale),
+    title: entry.data.title,
+    date: displayDate.date(entry.data.publishedAt),
+  })),
   photos: albums.flatMap((album) =>
     album.data.photos.map((photo, index) => ({
       id: `photo-${album.id}-${index}`,
@@ -89,6 +97,7 @@ const itemsByKind: Record<GalaxyKind, GalaxyItem[]> = {
 const kindLabel = (kind: GalaxyKind, group?: string): string => {
   if (kind === 'blogs') return group === 'learning' ? (en ? 'Learning' : '学习') : en ? 'Inspiration' : '灵感';
   if (kind === 'papers') return en ? 'Paper' : '论文';
+  if (kind === 'experiments') return en ? 'Experiment' : '实验';
   if (kind === 'photos') return en ? 'Photo' : '照片';
   return en ? 'Moment' : '生活';
 };
@@ -96,6 +105,7 @@ const kindLabel = (kind: GalaxyKind, group?: string): string => {
 const starColor = (kind: GalaxyKind, group?: string): string => {
   if (kind === 'blogs') return group === 'learning' ? '#b8e6fe' : '#fccee8';
   if (kind === 'papers') return '#ffd27a';
+  if (kind === 'experiments') return '#ffb4a2';
   if (kind === 'photos') return '#fef3c6';
   return '#b8e6fe';
 };
@@ -136,6 +146,20 @@ const galaxies: {
       : '证明抵达纸页尽头，求解的人仍独自站在未知之前。',
     href: localizedPath('/papers', locale),
     accent: '#ffd27a',
+  },
+  {
+    kind: 'experiments',
+    section: en ? 'Some experiments' : '一些实验',
+    name: en ? 'Orion Nebula' : '猎户座大星云',
+    note: en
+      ? 'A stellar nursery: four young stars at its heart light the gas they were born from. Each experiment is a protostar here, still gathering mass, not yet sure it will ignite.'
+      : '一座恒星的育婴室：中心四颗年轻的星照亮了孕育它们的气体。每个实验都是这里的一颗原恒星，还在聚集质量，还不确定能否点燃。',
+    type: en ? 'M42 · star-forming region · Orion' : 'M42 · 恒星形成区 · 猎户座',
+    quote: en
+      ? 'Most of what forms here never ignites; the dark cloud remembers it all the same.'
+      : '在这里成形的，大多不会被点燃；暗云却都记得。',
+    href: localizedPath('/experiments', locale),
+    accent: '#ffb4a2',
   },
   {
     kind: 'photos',
@@ -533,7 +557,7 @@ const starPath =
 
     <svg class="flight-leader" aria-hidden="true"><path data-flight-leader d=""></path></svg>
 
-    <nav class="flight-nav" aria-label={en ? 'Four galaxies and a black hole' : '四个星系和一个黑洞'}>
+    <nav class="flight-nav" aria-label={en ? 'Four galaxies, a nebula and a black hole' : '四个星系、一片星云和一个黑洞'}>
       {
         placed.map((galaxy, index) => (
           <button

@@ -1,12 +1,12 @@
 /**
- * Pure geometry and calendar helpers for the homepage "four galaxies" hub.
+ * Pure geometry and calendar helpers for the homepage galaxies (and the Orion Nebula).
  *
  * Every galaxy is drawn face-on in a unit square; positions are returned in
  * units of the galaxy radius around its centre so the canvas painter and the
  * clickable star links share exactly one source of truth.
  */
 
-export type GalaxyKind = 'blogs' | 'papers' | 'photos' | 'moments';
+export type GalaxyKind = 'blogs' | 'papers' | 'experiments' | 'photos' | 'moments';
 
 export interface GalaxyItem {
   id: string;
@@ -45,6 +45,13 @@ export function galaxyPoint(kind: GalaxyKind, arm: number, t: number): [number, 
   }
   let radius: number;
   let angle: number;
+  if (kind === 'experiments') {
+    // The two luminous wings of the Orion Nebula, sweeping out from the Trapezium: the ridges
+    // where its youngest stars are still forming (see `orion` in ./galaxy-flight/nebula.ts).
+    radius = 0.16 + 0.64 * t;
+    angle = arm === 0 ? 3.64 - 0.75 * t : 5.78 + 0.75 * t;
+    return [radius * Math.cos(angle), radius * Math.sin(angle)];
+  }
   if (kind === 'blogs') {
     // Logarithmic spiral (pitch ≈ 20°): tightly wound by the core, opening outward, like M51.
     radius = 0.1 + 0.88 * t;
@@ -88,6 +95,12 @@ export function placeGalaxyItems(kind: GalaxyKind, items: readonly GalaxyItem[])
       point = galaxyPoint('blogs', arm, spread(onArm.indexOf(item), onArm.length, arm === 0 ? 0.16 : 0.45, 0.96));
     } else if (kind === 'papers') {
       point = galaxyPoint('papers', index % 2, spread(index, sorted.length, 0.08, 0.9));
+    } else if (kind === 'experiments') {
+      // Alternate wings, oldest nearest the Trapezium: each experiment is a protostar on a ridge.
+      const arm = index % 2;
+      const onWing = Math.floor(index / 2);
+      const perWing = Math.ceil((sorted.length - arm) / 2);
+      point = galaxyPoint('experiments', arm, spread(onWing, perWing, 0.18, 0.88));
     } else if (kind === 'photos') {
       point = galaxyPoint('photos', 0, (0.86 + index / Math.max(1, sorted.length)) % 1);
     } else {

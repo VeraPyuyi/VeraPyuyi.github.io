@@ -1,6 +1,7 @@
 import type { RSSFeedItem } from '@astrojs/rss';
 import { localizedPath } from '@/i18n';
 import { getBlogArticles, getBlogCategoryLabel } from '@/lib/blogs';
+import { getExperiments } from '@/lib/experiment-entries';
 import { getPapers } from '@/lib/papers';
 
 function escapeHtml(value: string): string {
@@ -41,5 +42,17 @@ export async function getAggregateRssItems(locale: string): Promise<RSSFeedItem[
     };
   });
 
-  return [...paperItems, ...blogItems];
+  const experimentItems: RSSFeedItem[] = (await getExperiments(locale)).map((entry) => {
+    const link = localizedPath(`/experiments/${entry.data.routeSlug}`, locale);
+    return {
+      title: entry.data.title,
+      pubDate: entry.data.publishedAt,
+      description: entry.data.summary,
+      link,
+      content: `<p>${escapeHtml(entry.data.summary)}</p><p><a href="${escapeHtml(link)}">${en ? 'Read the write-up' : '阅读实验记录'}</a></p>`,
+      customData: `<guid isPermaLink="false">experiment:${escapeHtml(entry.data.translationKey)}</guid><category>${en ? 'Experiments' : '一些实验'}</category>`,
+    };
+  });
+
+  return [...paperItems, ...experimentItems, ...blogItems];
 }

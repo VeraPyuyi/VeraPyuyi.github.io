@@ -3,7 +3,7 @@ import test from 'node:test';
 import { dayPart, formatUptime, galaxyPoint, moonPhase, placeGalaxyItems } from '../../src/lib/galaxy';
 
 test('galaxy points stay inside the drawing square', () => {
-  for (const kind of ['blogs', 'papers', 'photos', 'moments'] as const) {
+  for (const kind of ['blogs', 'papers', 'experiments', 'photos', 'moments'] as const) {
     for (let arm = 0; arm < 5; arm++) {
       for (let step = 0; step <= 20; step++) {
         const [x, y] = galaxyPoint(kind, arm, step / 20);

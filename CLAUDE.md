@@ -146,6 +146,8 @@ pages/ → components/ → hooks/ → lib/ → constants/
 
 **Featured Series**: Special category-based content series with dedicated pages and homepage highlights. Configured via `featuredSeries` in `config/site.yaml`. Each series requires a unique `slug` (must not conflict with reserved routes) and `categoryName`. Supports multiple series, individual enable/disable, and homepage highlight control. Dynamic routes generated at `[seriesSlug].astro`.
 
+**Experiments (一些实验)**: Research write-ups in `src/content/experiments/` (collection `experiments`), listed at `/experiments` and shown on the homepage as a fifth stop, the Orion Nebula (M42, model in `src/lib/galaxy-flight/nebula.ts`), after the papers. `status` (ongoing / completed / shelved) is shown as a young star's stage (protostar / ignited / brown dwarf). English pages fall back to the Chinese write-up. Pure helpers in `src/lib/experiments.ts`; collection access in `src/lib/experiment-entries.ts`.
+
 **Bangumi Page**: Optional media tracking page integrating [Bangumi API](https://api.bgm.tv). Configured via `bangumi` section in `config/site.yaml` — comment out to disable (page + navigation auto-hidden). Data fetched client-side in React (`BangumiCollection` component with `client:load`). Types in `src/types/bangumi.ts`, API client in `src/lib/bangumi/`, data hook in `src/hooks/useBangumiData.ts`. Navigation item auto-injected via `routers` in `src/constants/site-config.ts`.
 
 **Theme System**: Dark/light toggle with localStorage, inline check in `<head>` prevents FOUC.
