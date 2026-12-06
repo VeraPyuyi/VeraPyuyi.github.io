@@ -17,6 +17,7 @@ export const uiStrings: UIStrings = {
   'nav.bangumi': 'Bangumi',
   'nav.allPosts': 'All Posts',
   'nav.papers': 'Papers',
+  'nav.experiments': 'Experiments',
   'nav.blogs': 'Blogs',
   'nav.life': 'Life',
   'nav.gallery': 'Photo Wall',

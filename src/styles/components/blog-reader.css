@@ -1,0 +1,38 @@
+/* The reading column of blog posts and experiment write-ups: measure, rhythm, wide maths and quotes. */
+.blog-content {
+  width: min(100%, 74ch);
+  max-width: 74ch;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+  line-height: var(--reader-line-height, 1.82);
+  text-rendering: optimizeLegibility;
+}
+
+.blog-content :is(h2, h3, h4) {
+  text-wrap: pretty;
+}
+
+.blog-content .katex-display {
+  max-width: 100%;
+  margin-block: 1.15rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.2rem;
+}
+
+.blog-content blockquote {
+  border-radius: 0 1rem 1rem 0;
+  background: hsl(var(--primary) / 0.06);
+  padding-block: 0.65rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 640px) {
+  .blog-content {
+    line-height: var(--reader-line-height, 1.76);
+  }
+
+  .blog-content .katex-display {
+    margin-block: 0.9rem;
+  }
+}

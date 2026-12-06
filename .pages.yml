@@ -47,6 +47,38 @@ content:
         description: 数学公式用 $…$ 或 $$…$$
         options: { format: markdown }
 
+  - name: experiments
+    label: 一些实验
+    type: collection
+    path: src/content/experiments
+    filename: "{routeSlug}-{language}.md"
+    view:
+      fields: [title, status, language, publishedAt, draft]
+      primary: title
+      sort: [publishedAt, title]
+      default: { sort: publishedAt, order: desc }
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: summary, label: 摘要, type: text, required: true }
+      - { name: publishedAt, label: 发布时间, type: date, required: true, description: 北京时间, options: { time: true, format: "yyyy-MM-dd HH:mm:ss" } }
+      - { name: updatedAt, label: 更新时间, type: date, default: "", description: 北京时间, options: { time: true, format: "yyyy-MM-dd HH:mm:ss" } }
+      - { name: language, label: 语言, type: select, required: true, options: { values: [zh, en] } }
+      - { name: translationKey, label: 双语内容 ID, type: string, required: true, description: 同一个实验的中英文版本填同一个值 }
+      - { name: routeSlug, label: 固定链接, type: string, required: true, description: 只用小写字母、数字和连字符；中英文版本填同一个值 }
+      - { name: status, label: 状态, type: select, required: true, description: ongoing 进行中（原恒星）/ completed 已完成（已点燃）/ shelved 已搁置（褐矮星）, options: { values: [ongoing, completed, shelved] } }
+      - { name: runs, label: 训练运行次数, type: number }
+      - { name: gpuHours, label: GPU 小时, type: number }
+      - { name: compute, label: 计算量, type: string, description: 例如 1.0×10¹⁹ FLOPs }
+      - { name: keywords, label: SEO 关键词, type: string, list: true }
+      - { name: draft, label: 草稿, type: boolean }
+      - { name: comments, label: 开启留言, type: boolean }
+      - name: body
+        label: 正文（Markdown 源码）
+        type: code
+        required: true
+        description: 数学公式用 $…$ 或 $$…$$
+        options: { format: markdown }
+
   - name: news
     label: 新闻（首页电报）
     type: collection

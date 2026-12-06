@@ -3,8 +3,8 @@
  * Everything ever written, as a strip of star chart: each post a star placed by its date and
  * sized by its length, coloured as on the homepage. Posts of the same kind are joined into a
  * constellation in the order they were written. Hover or focus a star to read its name.
- * The constellations are three ways of coming to understand (明 is both light and clarity):
- * settled, as a proof is; sudden, as an idea is; slow, as learning is.
+ * The constellations are ways of coming to understand (明 is both light and clarity): settled,
+ * as a proof is; sudden, as an idea is; slow, as learning is; and not yet, as an experiment is.
  */
 import type { ChartStar } from '@/lib/sky-catalog';
 
@@ -18,6 +18,7 @@ const en = locale === 'en';
 const WIDTH = 640;
 const HEIGHT = 340;
 const GROUPS = {
+  experiments: { color: '#ffb4a2', band: [16, 52], name: en ? 'Unlit' : '未明座' },
   papers: { color: '#ffd27a', band: [58, 120], name: en ? 'Settled Light' : '既明座' },
   inspirations: { color: '#f7a8c8', band: [150, 230], name: en ? 'Sudden Light' : '乍明座' },
   learning: { color: '#8fd3f7', band: [205, 285], name: en ? 'Slow Light' : '渐明座' },

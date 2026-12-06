@@ -101,6 +101,32 @@ const albumCollection = defineCollection({
   }),
 });
 
+/**
+ * Experiments: research write-ups (setup, runs, results, open questions), the protostars of the
+ * Orion Nebula stop. `status` follows a star's life: ongoing (a protostar still gathering mass),
+ * completed (ignited) or shelved (a brown dwarf that never ignited).
+ */
+const experimentCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/experiments' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    publishedAt: dateInSiteTimezone,
+    updatedAt: optionalDateInSiteTimezone,
+    language: z.enum(['zh', 'en']),
+    translationKey: z.string().min(1),
+    routeSlug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    status: z.enum(['ongoing', 'completed', 'shelved']).default('ongoing'),
+    /** Training runs, GPU-hours and total compute, shown as the experiment's log line. */
+    runs: z.number().int().positive().optional(),
+    gpuHours: z.number().positive().optional(),
+    compute: z.string().optional(),
+    keywords: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    comments: z.boolean().default(true),
+  }),
+});
+
 /** One-line news for the homepage: a numbered telegram and a nova in the opening sky (see `@/lib/news`). */
 const newsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/news' }),
@@ -118,4 +144,5 @@ export const collections = {
   moments: momentCollection,
   albums: albumCollection,
   news: newsCollection,
+  experiments: experimentCollection,
 };

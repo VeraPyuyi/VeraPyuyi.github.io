@@ -6,6 +6,7 @@
  */
 
 import { getBlogArticles } from '@/lib/blogs';
+import { getExperiments } from '@/lib/experiment-entries';
 import { getPapers } from '@/lib/papers';
 import { localePaths } from './utils';
 
@@ -17,5 +18,12 @@ export const blogRoute = localePaths(async ({ locale }) =>
   (await getBlogArticles(locale)).map((entry) => ({
     params: { slug: entry.data.routeSlug },
     props: { blogSlug: entry.data.routeSlug },
+  })),
+);
+
+export const experimentRoute = localePaths(async ({ locale }) =>
+  (await getExperiments(locale)).map((entry) => ({
+    params: { slug: entry.data.routeSlug },
+    props: { experimentSlug: entry.data.routeSlug },
   })),
 );

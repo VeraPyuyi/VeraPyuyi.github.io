@@ -22,7 +22,7 @@ const scale = (a: Vec3, s: number): Vec3 => [a[0] * s, a[1] * s, a[2] * s];
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const normalize = (a: Vec3): Vec3 => scale(a, 1 / (Math.hypot(a[0], a[1], a[2]) || 1));
 
-const ROUTE_CENTER: Vec3 = [0, 0, -220];
+const ROUTE_CENTER: Vec3 = [0, 0, -280];
 /** Screen pixels per world unit at distance 1 for a 900-pixel-high view; sizes are tuned against it. */
 const PIXELS = 1010;
 
@@ -150,14 +150,14 @@ export function buildBackdrop(budget: number): ParticleSet {
 
   // Nearer stars around the route, so flying past them gives depth.
   for (let index = 0; index < budget * 0.17; index++) {
-    const at: Vec3 = [random.between(-150, 150), random.between(-95, 95), random.between(-560, 90)];
+    const at: Vec3 = [random.between(-150, 150), random.between(-95, 95), random.between(-660, 90)];
     const f = flux(random);
     builder.add(at[0], at[1], at[2], temperature(random, f), Math.min(1.6, 0.08 * f), 0.03 + 0.012 * Math.log2(f));
   }
 
   // Far galaxies: small tilted smudges of warm light.
   for (let galaxy = 0; galaxy < 50; galaxy++) {
-    const center = add(ROUTE_CENTER, scale(direction(), random.between(300, 480)));
+    const center = add(ROUTE_CENTER, scale(direction(), random.between(340, 520)));
     const axes = [random.between(1.2, 3), random.between(0.3, 0.9), random.between(1.2, 3)] as const;
     for (let index = 0; index < 60; index++) {
       builder.add(
@@ -172,7 +172,7 @@ export function buildBackdrop(budget: number): ParticleSet {
   }
 
   // Through the gap of Hoag's Object, a second, far more distant ring galaxy shows through.
-  const hoag = GALAXY_PLACEMENTS[2];
+  const hoag = GALAXY_PLACEMENTS.find((placement) => placement.kind === 'photos') ?? GALAXY_PLACEMENTS[0];
   const hoagRight = normalize(cross(scale(hoag.view, -1), [0, 1, 0]));
   const hoagUp = cross(hoagRight, scale(hoag.view, -1));
   const behind = add(

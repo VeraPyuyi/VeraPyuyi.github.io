@@ -1,5 +1,5 @@
 /**
- * Where the four galaxies hang in space, the route the camera flies between them,
+ * Where the four galaxies and the Orion Nebula hang in space, the route the camera flies between them,
  * and the small amount of matrix maths shared by the renderer and the clickable stars.
  *
  * Matrices are column-major Float32Arrays, ready for `uniformMatrix4fv`.
@@ -86,10 +86,20 @@ export const GALAXY_PLACEMENTS: readonly GalaxyPlacement[] = [
     spin: -0.026,
   },
   {
+    kind: 'experiments',
+    center: [40, -12, -220],
+    radius: 11,
+    view: normalize([0.24, 0.12, 1]),
+    distance: 2.4,
+    inclination: 0.42,
+    roll: 2.2,
+    spin: 0.004,
+  },
+  {
     kind: 'photos',
-    center: [38, -10, -225],
+    center: [-50, -6, -330],
     radius: 9.5,
-    view: normalize([0.25, 0.08, 1]),
+    view: normalize([-0.12, 0.08, 1]),
     distance: 2.65,
     inclination: 0.28,
     roll: 0,
@@ -97,9 +107,9 @@ export const GALAXY_PLACEMENTS: readonly GalaxyPlacement[] = [
   },
   {
     kind: 'moments',
-    center: [-16, 6, -330],
+    center: [14, 8, -435],
     radius: 10.5,
-    view: normalize([-0.1, 0.18, 1]),
+    view: normalize([0.1, 0.18, 1]),
     distance: 2.45,
     inclination: 0.9,
     roll: 0.4,
@@ -113,7 +123,7 @@ export const GALAXY_PLACEMENTS: readonly GalaxyPlacement[] = [
  * `radius` is the disk's outer edge; the event horizon is radius / 14.
  */
 export const BLACK_HOLE: FlightStop = {
-  center: [26, -4, -455],
+  center: [30, -4, -560],
   radius: 14,
   view: normalize([0.12, 0.14, 1]),
   // Close enough that the disk spills past the edges of the screen: the hole should feel overwhelming.

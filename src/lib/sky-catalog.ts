@@ -4,7 +4,7 @@
  * header caption, and posts measure their age in light-days.
  */
 
-export type SkyObject = 'blogs' | 'papers' | 'photos' | 'moments' | 'hole';
+export type SkyObject = 'blogs' | 'papers' | 'experiments' | 'photos' | 'moments' | 'hole';
 
 type Text = { zh: string; en: string };
 
@@ -40,8 +40,17 @@ export const SKY_CATALOG: Record<SkyObject, SkyEntry> = {
     distance: { zh: '约 6100 万光年', en: '~61 million light-years' },
     image: '/img/sky/papers.webp',
   },
-  photos: {
+  experiments: {
     stop: 2,
+    catalog: 'M42',
+    name: { zh: '猎户座大星云', en: 'Orion Nebula' },
+    kind: { zh: '恒星形成区', en: 'star-forming region' },
+    constellation: { zh: '猎户座', en: 'Orion' },
+    distance: { zh: '约 1344 光年', en: '~1,344 light-years' },
+    image: '/img/sky/experiments.webp',
+  },
+  photos: {
+    stop: 3,
     catalog: 'PGC 54559',
     name: { zh: '霍格天体', en: 'Hoag’s Object' },
     kind: { zh: '环状星系', en: 'ring galaxy' },
@@ -50,7 +59,7 @@ export const SKY_CATALOG: Record<SkyObject, SkyEntry> = {
     image: '/img/sky/photos.webp',
   },
   moments: {
-    stop: 3,
+    stop: 4,
     catalog: 'NGC 292',
     name: { zh: '小麦哲伦云', en: 'Small Magellanic Cloud' },
     kind: { zh: '不规则矮星系', en: 'dwarf irregular' },
@@ -59,7 +68,7 @@ export const SKY_CATALOG: Record<SkyObject, SkyEntry> = {
     image: '/img/sky/moments.webp',
   },
   hole: {
-    stop: 4,
+    stop: 5,
     catalog: 'Sgr A*',
     name: { zh: '人马座 A*', en: 'Sagittarius A*' },
     kind: { zh: '超大质量黑洞', en: 'supermassive black hole' },
@@ -105,10 +114,10 @@ export interface ChartStar {
   href: string;
   date: Date;
   /** Constellation it belongs to. */
-  group: 'papers' | 'inspirations' | 'learning';
+  group: 'papers' | 'experiments' | 'inspirations' | 'learning';
   /** Rough length of the piece, in characters; sets the star's size. */
   weight: number;
 }
 
 /** The sky behind an inner page (src/components/sky/SkyBackdrop.astro): one per stop, plus a few of its own. */
-export type SkyEnvironment = 'rose' | 'gold' | 'ring' | 'cloud' | 'disk' | 'milkyway' | 'remnant' | 'group';
+export type SkyEnvironment = 'rose' | 'gold' | 'nursery' | 'ring' | 'cloud' | 'disk' | 'milkyway' | 'remnant' | 'group';
