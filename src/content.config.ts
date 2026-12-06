@@ -101,11 +101,7 @@ const albumCollection = defineCollection({
   }),
 });
 
-/**
- * Experiments: research write-ups (setup, runs, results, open questions), the protostars of the
- * Orion Nebula stop. `status` follows a star's life: ongoing (a protostar still gathering mass),
- * completed (ignited) or shelved (a brown dwarf that never ignited).
- */
+/** Experiments: finished research write-ups (setup, runs, results), the new stars of the Orion Nebula stop. */
 const experimentCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/experiments' }),
   schema: z.object({
@@ -116,7 +112,6 @@ const experimentCollection = defineCollection({
     language: z.enum(['zh', 'en']),
     translationKey: z.string().min(1),
     routeSlug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    status: z.enum(['ongoing', 'completed', 'shelved']).default('ongoing'),
     /** Training runs, GPU-hours and total compute, shown as the experiment's log line. */
     runs: z.number().int().positive().optional(),
     gpuHours: z.number().positive().optional(),

@@ -1,15 +1,13 @@
 ---
 /**
  * 一些实验: research write-ups under the Orion Nebula, the star-forming region of the homepage
- * flight. Each experiment is a young star on a filament of gas, and its status is told as a stage
- * of a star's life: a protostar still gathering mass (ongoing), ignited (completed), or a brown
- * dwarf that never ignited (shelved).
+ * flight. Each experiment is a new star, just ignited, on a filament of the gas it formed from.
  */
 import PageChrome from '@/components/personal/PageChrome.astro';
 import { defaultLocale, localizedPath } from '@/i18n';
 import { displayDate } from '@/lib/date';
 import { getExperiments } from '@/lib/experiment-entries';
-import { type ExperimentStatus, experimentLogLine, experimentNumbers, experimentStatus } from '@/lib/experiments';
+import { experimentLogLine, experimentNumbers } from '@/lib/experiments';
 
 interface Props {
   locale?: string;
@@ -19,8 +17,6 @@ const { locale = defaultLocale } = Astro.props;
 const en = locale === 'en';
 const experiments = await getExperiments(locale);
 const numbers = experimentNumbers(experiments.map((entry) => entry.data));
-const STAGES: ExperimentStatus[] = ['ongoing', 'completed', 'shelved'];
-const counts = Object.fromEntries(STAGES.map((status) => [status, experiments.filter((entry) => entry.data.status === status).length]));
 ---
 
 <PageChrome
@@ -29,27 +25,10 @@ const counts = Object.fromEntries(STAGES.map((status) => [status, experiments.fi
   title={en ? 'Some experiments' : '一些实验'}
   description={
     en
-      ? 'An experiment is a star not yet ignited: gather the mass first, then see whether it shines.'
-      : '实验是还没点燃的星：先把质量一点点聚起来，再看它能不能发光。'
+      ? 'Each one formed in the dark cloud, gathering mass bit by bit, until at last it ignited.'
+      : '每一颗都在暗云里成形：质量一点点聚起来，直到某一刻被点燃。'
   }
 >
-  <ul class="exp-stages" aria-label={en ? 'Stages' : '演化阶段'}>
-    {
-      STAGES.map((status) => {
-        const { stage, label } = experimentStatus(status, locale);
-        return (
-          <li class="exp-stage" data-status={status}>
-            <span class="exp-dot" aria-hidden="true" />
-            <span>
-              <strong>{stage}</strong> · {label}
-            </span>
-            <span class="exp-stage-count">{counts[status]}</span>
-          </li>
-        );
-      })
-    }
-  </ul>
-
   {/* The experiments hang on one filament of gas, the way young stars line up along M42's ridges. */}
   <div class="exp-filament" data-pagefind-ignore="all">
     {
@@ -58,17 +37,13 @@ const counts = Object.fromEntries(STAGES.map((status) => [status, experiments.fi
       ) : (
         experiments.map((entry) => {
           const href = localizedPath(`/experiments/${entry.data.routeSlug}`, locale);
-          const { stage, label } = experimentStatus(entry.data.status, locale);
           const log = experimentLogLine(entry.data, locale);
           return (
-            <article class="exp-card" data-status={entry.data.status}>
+            <article class="exp-card">
               <span class="exp-dot exp-knot" aria-hidden="true" />
               <p class="exp-kicker">
                 <span class="exp-number">{numbers.get(entry.data.translationKey)}</span>
                 <time datetime={entry.data.publishedAt.toISOString()}>{displayDate.date(entry.data.publishedAt)}</time>
-                <span>
-                  {stage} · {label}
-                </span>
                 {en && entry.data.language !== 'en' && <span>in Chinese</span>}
               </p>
               <h2 class="exp-title">
@@ -98,36 +73,7 @@ const counts = Object.fromEntries(STAGES.map((status) => [status, experiments.fi
 </PageChrome>
 
 <style>
-  .exp-stages {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 0 2.25rem;
-    padding: 0;
-    gap: 0.75rem 1.75rem;
-    color: hsl(var(--muted-foreground));
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
-    list-style: none;
-  }
-
-  .exp-stage {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .exp-stage strong {
-    color: hsl(var(--foreground));
-    font-weight: 600;
-  }
-
-  .exp-stage-count {
-    font-variant-numeric: tabular-nums;
-    opacity: 0.7;
-  }
-
-  /* A young star by stage: a protostar glows red through its cocoon and breathes; an ignited star
-     burns steady blue-white; a brown dwarf is a dim ember. */
+  /* A newborn star: blue-white, still breathing a little in the gas it formed from. */
   .exp-dot {
     position: relative;
     display: inline-block;
@@ -135,25 +81,11 @@ const counts = Object.fromEntries(STAGES.map((status) => [status, experiments.fi
     height: 0.7rem;
     flex: none;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff3ea 0 22%, #ff9a7a 48%, transparent 72%);
-    box-shadow:
-      0 0 10px rgb(255 120 100 / 0.85),
-      0 0 22px rgb(255 90 120 / 0.45);
-    animation: exp-accrete 3.6s ease-in-out infinite;
-  }
-
-  [data-status='completed'] > .exp-dot {
-    background: radial-gradient(circle, #ffffff 0 30%, #bfe3ff 55%, transparent 74%);
+    background: radial-gradient(circle, #ffffff 0 28%, #bfe3ff 52%, transparent 74%);
     box-shadow:
       0 0 10px rgb(190 225 255 / 0.9),
-      0 0 24px rgb(150 200 255 / 0.5);
-    animation: none;
-  }
-
-  [data-status='shelved'] > .exp-dot {
-    background: radial-gradient(circle, #a8705a 0 35%, #5a3442 62%, transparent 76%);
-    box-shadow: 0 0 8px rgb(140 80 70 / 0.5);
-    animation: none;
+      0 0 24px rgb(255 140 150 / 0.4);
+    animation: exp-accrete 4.2s ease-in-out infinite;
   }
 
   @keyframes exp-accrete {

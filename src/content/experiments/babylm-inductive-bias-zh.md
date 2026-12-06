@@ -5,7 +5,6 @@ publishedAt: "2026-12-06 19:40:00"
 language: zh
 translationKey: babylm-inductive-bias
 routeSlug: babylm-inductive-bias
-status: completed
 runs: 215
 gpuHours: 20.8
 compute: 1.0×10¹⁹ FLOPs

@@ -53,7 +53,7 @@ content:
     path: src/content/experiments
     filename: "{routeSlug}-{language}.md"
     view:
-      fields: [title, status, language, publishedAt, draft]
+      fields: [title, language, publishedAt, draft]
       primary: title
       sort: [publishedAt, title]
       default: { sort: publishedAt, order: desc }
@@ -65,7 +65,6 @@ content:
       - { name: language, label: 语言, type: select, required: true, options: { values: [zh, en] } }
       - { name: translationKey, label: 双语内容 ID, type: string, required: true, description: 同一个实验的中英文版本填同一个值 }
       - { name: routeSlug, label: 固定链接, type: string, required: true, description: 只用小写字母、数字和连字符；中英文版本填同一个值 }
-      - { name: status, label: 状态, type: select, required: true, description: ongoing 进行中（原恒星）/ completed 已完成（已点燃）/ shelved 已搁置（褐矮星）, options: { values: [ongoing, completed, shelved] } }
       - { name: runs, label: 训练运行次数, type: number }
       - { name: gpuHours, label: GPU 小时, type: number }
       - { name: compute, label: 计算量, type: string, description: 例如 1.0×10¹⁹ FLOPs }
