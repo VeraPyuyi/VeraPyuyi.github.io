@@ -26,8 +26,9 @@ test('the all-posts index is composed only from reusable paper and blog lists', 
   assert.match(localePage, /<PostsPage locale=\{locale\}/);
 });
 
-test('the homepage uses original bilingual feature copy and only overrides the browser title', () => {
+test('the homepage preserves bilingual feature copy and uses an English sharing card', () => {
   const home = read('src/pages/index.astro');
+  const siteConfig = read('config/site.yaml');
   const galaxyFlight = read('src/components/home/GalaxyFlight.astro');
   const quotes = [
     '证明抵达纸页尽头，求解的人仍独自站在未知之前。',
@@ -44,7 +45,10 @@ test('the homepage uses original bilingual feature copy and only overrides the b
   assert.match(home, /<GalaxyFlight locale=\{locale\} \/>/);
   assert.ok(home.includes("const browserTitle = 'Pyuyi’s Home';"));
   assert.match(home, /title=\{browserTitle\}/);
-  assert.match(home, /openGraph=\{\{\s*title: seoConfig\.title,\s*image: siteConfig\.homeOgImage,/);
+  assert.match(home, /const shareTitle = 'Pyuyi’s Microcosm';/);
+  assert.match(home, /description=\{shareDescription\}/);
+  assert.match(home, /openGraph=\{\{\s*title: shareTitle,\s*image: siteConfig\.homeOgImage,\s*imageAlt: shareImageAlt,/);
+  assert.match(siteConfig, /homeOgImage: \/og-home-share\.webp/);
 });
 
 test('aggregate content contains three papers and twelve bilingual blog articles', () => {

@@ -1,5 +1,5 @@
 ---
-import { seoConfig, siteConfig } from '@constants/site-config';
+import { siteConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import GalaxyFlight from '@/components/home/GalaxyFlight.astro';
 import { defaultLocale } from '@/i18n';
@@ -11,18 +11,19 @@ interface Props {
 // Root pages render the default locale; `[lang]/` mirrors pass their locale in explicitly.
 const { locale = defaultLocale } = Astro.props;
 const browserTitle = 'Pyuyi’s Home';
+const shareTitle = 'Pyuyi’s Microcosm';
+const shareDescription = 'Research notes, mathematics, and code in a small corner of the universe.';
+const shareImageAlt = 'A blue-and-pink-haired researcher and her star cat look up at the Whirlpool Galaxy.';
 ---
 
 <Layout
   locale={locale}
   title={browserTitle}
+  description={shareDescription}
   openGraph={{
-    title: seoConfig.title,
+    title: shareTitle,
     image: siteConfig.homeOgImage,
-    imageAlt:
-      locale === 'en'
-        ? 'A blue-and-pink-haired girl and her star cat lean out of the dark to watch the Whirlpool Galaxy (M51); caption: this light set out before there were humans on Earth'
-        : '蓝粉长发的少女和星星猫从夜色里探出身，望着涡状星系 M51；配文：这束光出发的时候，地球上还没有人类',
+    imageAlt: shareImageAlt,
   }}
 >
   <GalaxyFlight locale={locale} />
