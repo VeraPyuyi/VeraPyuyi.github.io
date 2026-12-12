@@ -48,7 +48,7 @@ test('the homepage preserves bilingual feature copy and uses an English sharing 
   assert.match(home, /const shareTitle = 'Pyuyi’s Microcosm';/);
   assert.match(home, /description=\{shareDescription\}/);
   assert.match(home, /openGraph=\{\{\s*title: shareTitle,\s*image: siteConfig\.homeOgImage,\s*imageAlt: shareImageAlt,/);
-  assert.match(siteConfig, /homeOgImage: \/og-home-share\.webp/);
+  assert.match(siteConfig, /homeOgImage: \/home-share\.webp/);
 });
 
 test('aggregate content contains three papers and twelve bilingual blog articles', () => {
